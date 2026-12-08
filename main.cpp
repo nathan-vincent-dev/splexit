@@ -39,19 +39,7 @@ int WIDTH = 600, HEIGHT = 400; // pixel size for window
 
 
 
-/* 
 
-    Find Mid point
-
-    Finds the midpoint between 2 numbers
-
-    Complexity: O(1)
-
-*/
-
-constexpr double findMiddle(double lo, double hi) {
-    return lo + (hi - lo)/2;
-}
 
 
 /*
