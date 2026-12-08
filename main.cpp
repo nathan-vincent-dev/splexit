@@ -25,32 +25,60 @@ using ll = long long;
 #define dbg(x)
 #endif
 
-double change(int x, int i){ //double to output last #
 
-    double lg = log(x);
-    cout  << lg << '\n';
+// INITALIZATION:
 
-    x += 1;
-    i--;
+// Set the vars
+int WIDTH = 600, HEIGHT = 400; // pixel size for window
 
-    if (i > 0) // recursion
-        change(x,i);
+//docs(main): clean up comments
+//refactor(main): move toolkit to seperate file
 
+// Toolkit (basic math functions for easy use)
+
+constexpr double findMiddle(double lo, double hi) {
+    return lo + (hi - lo)/2;
+} // function that finds mid point
+
+constexpr bool isPrime(int num) {
+    if (num == 0) return false;
+    if (num % 2 == 0) return false;
+    else if (num % 2 == 1) return true;
+    else static_assert("Could not determine 'isPrime', did you input something wrong?");
 }
+
+/*
+    Seive of eratothenes.
+    Finds all primes up to num.
+    O(n*sqrt(n))
+*/
+
+vector<int> sieve(double num, bool isInt) {
+    vector<int> sieve;
+    vector<bool> primes(num + 1, 0);
+
+    if (isInt == true)
+        for (int j = 2; j * j <= num; j++)
+            if (primes[j] == true)
+                for (int i = j * j; i <= j; i += j);
+   
+    for (int i = 2; i <= num; i++)
+        if (primes[i]) sieve.push_back(i);
+    return sieve;
+}
+
+
+
+
+
 
 
 int main(){
 
-    // Initalization
-    constexpr int width = 600, height = 400; // constexpr is fixed during compile
     
     int n;
     double x;
     cin >> x >> n;
-
-    // Recursion start
-    double j = change(x,n);
-    cout << j << '\n';
      
     return 0;
 
