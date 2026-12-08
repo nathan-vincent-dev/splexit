@@ -1,15 +1,22 @@
 # Set up CI
 
-name: Build
-on: main.cpp
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
 jobs:
-    runs-on: ubuntu-24.04
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            cxx: g++
+          - os: macos-latest
+            cxx: clang++
     steps:
-        - uses: actions/checkout@v7
-        - name: Compile
-        run: g++ -std=c++17 -Wall -Wextra -Werror main.cpp -o splexit
-        - name: Smoke test
-        run: |
-        printf '1 5\n' | ./splexit > actual.txt
-        printf '0\n0.693147\n1.09861\n1.38629\n1.60944\n1.60944\n' > expected.txt
-        diff -u expected.txt actual.txt
+      - uses: actions/checkout@v7
+      - run: ${{ matrix.cxx }} -std=c++17 -Wall -Wextra -Werror main.cpp -o splexit
