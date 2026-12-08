@@ -1,1 +1,10 @@
 # Swt up CI
+
+name: Build
+on: main.cpp
+jobs:
+    runs-on: ubuntu-24.04
+    steps:
+        - uses: actions/checkout@v7
+        - name: Compile
+        run: g++ -std=c++17 -Wall -Wextra -Werror main.cpp -o splexit
