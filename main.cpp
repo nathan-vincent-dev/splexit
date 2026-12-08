@@ -1,5 +1,5 @@
 // Goal: Plot log(x)
-//
+
 #include <algorithm>
 #include <cmath>
 #include <fstream>
