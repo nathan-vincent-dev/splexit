@@ -25,11 +25,32 @@ using ll = long long;
 #define dbg(x)
 #endif
 
+int change(int x, int i){
+
+    double lg = log(x);
+    cout  << lg << '\n';
+
+    x += 1;
+    i--;
+
+    if (i > 0)
+        change(x,i);
+
+}
+
+
 int main(){
 
     // Initalization
-    constexpr int W = 600, H = 400; // constexpr is fixed during compile
-     
+    constexpr int width = 600, height = 400; // constexpr is fixed during compile
+    
+    int n;
+    double x;
+    cin >> x >> n;
 
+    double j = change(x,n);
+    cout << j << '\n';
+     
+    return 0;
 
 }
