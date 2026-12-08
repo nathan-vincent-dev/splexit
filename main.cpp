@@ -4,6 +4,11 @@
 #include <cmath>
 #include <fstream>
 #include <vector>
+#include <iostream>
+#include <functional>
+#include <limits>
+#include <iomanip>
+#include <type_traits>
 #include <cassert>
 
 using namespace std;
@@ -22,7 +27,9 @@ using ll = long long;
 
 int main(){
 
-
+    // Initalization
+    constexpr int W = 600, H = 400; // constexpr is fixed during compile
+     
 
 
 }
