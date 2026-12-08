@@ -1,4 +1,13 @@
 
+/* 
+
+    Find Mid point
+
+    Finds the midpoint between 2 numbers
+
+    Complexity: O(1)
+
+*/
 
 #include <algorithm>
 #include <cmath>
@@ -24,3 +33,8 @@ using ll = long long;
 #else
 #define dbg(x)
 #endif
+
+
+constexpr double findMiddle(double lo, double hi) {
+    return lo + (hi - lo)/2;
+}
