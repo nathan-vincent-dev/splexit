@@ -25,7 +25,7 @@ using ll = long long;
 #define dbg(x)
 #endif
 
-int change(int x, int i){
+double change(int x, int i){ //double to output last #
 
     double lg = log(x);
     cout  << lg << '\n';
@@ -33,7 +33,7 @@ int change(int x, int i){
     x += 1;
     i--;
 
-    if (i > 0)
+    if (i > 0) // recursion
         change(x,i);
 
 }
@@ -48,6 +48,7 @@ int main(){
     double x;
     cin >> x >> n;
 
+    // Recursion start
     double j = change(x,n);
     cout << j << '\n';
      
