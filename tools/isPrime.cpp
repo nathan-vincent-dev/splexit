@@ -1,4 +1,14 @@
 
+/*
+
+    Is Prime
+    
+    Finds if the input is prime
+
+    Complexity: O(1)
+
+*/
+
 #include <algorithm>
 #include <cmath>
 #include <fstream>
@@ -23,3 +33,12 @@ using ll = long long;
 #else
 #define dbg(x)
 #endif
+
+
+
+constexpr bool isPrime(int num) {
+    if (num == 0) return false;
+    if (num % 2 == 0) return false;
+    else if (num % 2 == 1) return true;
+    else static_assert("Could not determine 'isPrime', did you input something wrong?"); return 0;
+}
