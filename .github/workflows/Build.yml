@@ -1,4 +1,4 @@
-# Swt up CI
+# Set up CI
 
 name: Build
 on: main.cpp
