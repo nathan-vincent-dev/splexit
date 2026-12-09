@@ -2,7 +2,7 @@
 
 on:
   push:
-    branches: [main]
+    branches: [main, commits]
   pull_request:
   workflow_dispatch:
 
