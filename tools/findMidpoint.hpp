@@ -1,6 +1,4 @@
-
-/* 
-
+/*
     Find Mid point
 
     Finds the midpoint between 2 numbers
