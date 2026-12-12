@@ -1,19 +1,18 @@
 // Goal: Plot log(x)
 
-//omg why do i have so many error messages i know i didn't use them but i will in a later update omg bro
-#include <algorithm>
-#include <cmath>
-#include <fstream>
-#include <vector>
-#include <iostream>
-#include <functional>
-#include <limits>
-#include <iomanip>
-#include <type_traits>
-#include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
-
+#include <type_traits>
+#include <functional>
+#include <SDL3/SDL.h>
+#include <algorithm>
+#include <iostream>
 #include <cassert>
+#include <iomanip>
+#include <fstream>
+#include <limits>
+#include <vector>
+#include <cmath>
+
 #include "tools/toolkit.hpp"
 
 using namespace std;
@@ -33,8 +32,8 @@ using ll = long long;
 
 // INITALIZATION:
 
-// Set the vars
-int WIDTH = 600, HEIGHT = 400; // pixel size for window
+
+int WIDTH = 600, HEIGHT = 400;
 
  
 void graphLog(int n){
