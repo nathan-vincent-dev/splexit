@@ -33,14 +33,21 @@ using ll = long long;
 // Set the vars
 int WIDTH = 600, HEIGHT = 400; // pixel size for window
 
+void graphLog(int n){
+
+for (int i = 0; i< n; i++){
+
+// calc log then put point on screen
+
+
+}
+
+}
 
 int main(){
 
+    //
     
-    int n;
-    double x;
-    cin >> x >> n;
-     
     return 0;
 
 }
