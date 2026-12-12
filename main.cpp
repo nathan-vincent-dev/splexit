@@ -45,14 +45,9 @@ void graphLinear(SDL_Renderer* renderer, double n, double p){
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
     double prevX = 0, prevY = 0;
 
-// 1 = linear 2 = log 3 = quadratic 4 = exponential 0 = not selected
 
     for (double i = xMin; i <= xMax; i+=0.1){
     
-
-// (x - xMin) / (xMax - xMin)
-
-    // ts is so messy :sob:
     double j = i;
     double tY = j * p;
     double pX = (j - xMin) / (xMax - xMin);
@@ -74,14 +69,10 @@ void graphLog(SDL_Renderer* renderer, double n){
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
     double prevX = 0, prevY = 0;
 
-// 1 = linear 2 = log 3 = quadratic 4 = exponential 0 = not selected
 
     for (double i = xMin; i <= xMax; i+=0.1){
     
 
-// (x - xMin) / (xMax - xMin)
-
-    // ts is so messy :sob:
     double j = i;
     double tY = log(j);
     double pX = (j - xMin) / (xMax - xMin);
@@ -102,7 +93,6 @@ void graphQuadratic(SDL_Renderer* renderer, double n, double a, double b, double
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
     double prevX = 0, prevY = 0;
 
-    // 1 = linear 2 = log 3 = quadratic 4 = exponential 0 = not selected
 
     for (double i = xMin; i <= xMax; i+=0.1){
 
@@ -125,14 +115,8 @@ void graphExponential(SDL_Renderer* renderer, double n){
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
     double prevX = 0, prevY = 0;
 
-// 1 = linear 2 = log 3 = quadratic 4 = exponential 0 = not selected
-
     for (double i = xMin; i <= xMax; i+=0.1){
     
-
-// (x - xMin) / (xMax - xMin)
-
-    // ts is so messy :sob:
     double j = i;
     double tY = pow(n,j);
     double pX = (j - xMin) / (xMax - xMin);
