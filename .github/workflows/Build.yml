@@ -1,4 +1,4 @@
-# Fully tests the code every pull request
+# Fully tests the code every commit
 
 on:
   push:
