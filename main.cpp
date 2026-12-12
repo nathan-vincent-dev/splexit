@@ -32,13 +32,125 @@ using ll = long long;
 //TODO add better window adjustment
 //TODO add more functions
 //TODO improve graphics
+//TODO move each function to diff file
 
-int WIDTH = 600, HEIGHT = 400;
+double WIDTH = 600, HEIGHT = 400;
 double xMin, xMax, yMin, yMax;
 int selection = 0;
 
 
-void graphLog(SDL_Renderer* renderer, int n){
+
+void graphLinear(SDL_Renderer* renderer, double n, double p){
+    yMin = xMin, yMax = xMax;
+    SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+    double prevX = 0, prevY = 0;
+
+// 1 = linear 2 = log 3 = quadratic 4 = exponential 0 = not selected
+
+    for (double i = xMin; i <= xMax; i+=0.1){
+    
+
+// (x - xMin) / (xMax - xMin)
+
+    // ts is so messy :sob:
+    double j = i;
+    double tY = j * p;
+    double pX = (j - xMin) / (xMax - xMin);
+    double pY = (tY - yMin) / (yMax - yMin);
+
+    double x = pX * WIDTH;
+    double y = HEIGHT - pY * HEIGHT;
+
+if (j > xMin) SDL_RenderLine(renderer, prevX, prevY, x, y);
+prevX = x;
+prevY = y;
+
+    }
+}
+
+
+void graphLog(SDL_Renderer* renderer, double n){
+    yMin = log(xMin), yMax = log(xMax);
+    SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+    double prevX = 0, prevY = 0;
+
+// 1 = linear 2 = log 3 = quadratic 4 = exponential 0 = not selected
+
+    for (double i = xMin; i <= xMax; i+=0.1){
+    
+
+// (x - xMin) / (xMax - xMin)
+
+    // ts is so messy :sob:
+    double j = i;
+    double tY = log(j);
+    double pX = (j - xMin) / (xMax - xMin);
+    double pY = (tY - yMin) / (yMax - yMin);
+
+    double x = pX * WIDTH;
+    double y = HEIGHT - pY * HEIGHT;
+
+if (j > xMin) SDL_RenderLine(renderer, prevX, prevY, x, y);
+prevX = x;
+prevY = y;
+
+    }
+}
+void graphQuadratic(SDL_Renderer* renderer, double n, double a, double b, double c){
+
+    yMin = (xMin) * (a) * (a) + (xMin) * (b) + (c), yMax = (xMax) * (a) * (a) + (xMax) * (b) + (c);
+    SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+    double prevX = 0, prevY = 0;
+
+    // 1 = linear 2 = log 3 = quadratic 4 = exponential 0 = not selected
+
+    for (double i = xMin; i <= xMax; i+=0.1){
+
+        double j = i;
+        double tY = (j) * (j) * (a) + (j) * (b) + (c);
+        double pX = (j - xMin) / (xMax - xMin);
+        double pY = (tY - yMin) / (yMax - yMin);
+
+        double x = pX * WIDTH;
+        double y = HEIGHT - pY * HEIGHT;
+
+    if (j > xMin) SDL_RenderLine(renderer, prevX, prevY, x, y); // judges based off of previous, so this prevents first value from juding nothing
+        prevX = x;
+        prevY = y;
+
+    }
+}
+void graphExponential(SDL_Renderer* renderer, double n){
+    yMin = pow(xMin,n), yMax = pow(xMax,n);
+    SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+    double prevX = 0, prevY = 0;
+
+// 1 = linear 2 = log 3 = quadratic 4 = exponential 0 = not selected
+
+    for (double i = xMin; i <= xMax; i+=0.1){
+    
+
+// (x - xMin) / (xMax - xMin)
+
+    // ts is so messy :sob:
+    double j = i;
+    double tY = pow(n,j);
+    double pX = (j - xMin) / (xMax - xMin);
+    double pY = (tY - yMin) / (yMax - yMin);
+
+    double x = pX * WIDTH;
+    double y = HEIGHT - pY * HEIGHT;
+
+if (j > xMin) SDL_RenderLine(renderer, prevX, prevY, x, y);
+prevX = x;
+prevY = y;
+
+    }
+}
+
+
+
+void graphSqrt(SDL_Renderer* renderer, double n){
      
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
     double prevX = 0, prevY = 0;
@@ -53,29 +165,21 @@ void graphLog(SDL_Renderer* renderer, int n){
 
     // ts is so messy :sob:
     double j = i;
-    double tY = log(j);
+    double tY = sqrt(j);
     double pX = (j - xMin) / (xMax - xMin);
     double pY = (tY - yMin) / (yMax - yMin);
 
-    double x = WIDTH - pX * WIDTH;
+    double x = pX * WIDTH;
     double y = HEIGHT - pY * HEIGHT;
 
 if (j > xMin) SDL_RenderLine(renderer, prevX, prevY, x, y);
 prevX = x;
 prevY = y;
 
-    // calc log then put point on scree 
-
-
-
-
-
-
-
-
-
     }
 }
+
+
 
 
 
@@ -90,13 +194,60 @@ int main(int argc, char* argv[]){
     cout << "\n\nPlease input the max X value: "; 
     cin>> xMax;
     cout << '\n';
-    yMin = log(xMin), yMax = log(xMax);
 
 vector<string> function = {"linear","log","logbase","quadratic","exponential"};
     cout << "Please select one of the following functions: \n\n1.) linear\n2.) log_10(n)\n3.) quadratic\n4.) exponential\n\n";
     cin >> selection;
 
+    double n = 100;
+    double p = 0, a = 0, b = 0, c = 0;
+    
+    // Linear
+    if (selection == 1){
+        cout << "Please select the starting value: ";
+        cin >> n;
+        cout << '\n';
 
+        cout << "Please select the slope: ";
+        cin >> p;
+        cout << '\n';
+    }
+    
+    // Log_10
+    if (selection == 2){
+        cout << "Please select the starting value: ";
+        cin >> n;
+        cout << '\n';
+    }
+    
+    // Quadratic
+    if (selection == 3){
+        cout << "Please select the starting value: ";
+        cin >> n;
+        cout << '\n';
+
+        cout << "Please select the a, b, and c (seperate each with space or new line): ";
+        cin >> a >> b >> c;
+        cout << '\n';
+    }
+
+    
+    // Exponential
+    if (selection == 4){
+        cout << "Please select the starting value: ";
+        cin >> n;
+        cout << '\n';
+    }
+
+    //Sqrt
+    if (selection == 5){
+        cout << "Please select the starting value: ";
+        cin >> n;
+        cout << '\n';
+    }
+
+
+    
 
     SDL_Window *window;                    // Declare a pointer
     bool done = false;
@@ -130,8 +281,6 @@ vector<string> function = {"linear","log","logbase","quadratic","exponential"};
 
 
 
-    int n = 100;
-
     while (!done) {
         SDL_Event event;
 
@@ -142,53 +291,40 @@ vector<string> function = {"linear","log","logbase","quadratic","exponential"};
         }
 
 
-SDL_SetRenderDrawColor(renderer, 20, 20, 30, 255);   // background
-SDL_RenderClear(renderer);
-graphLog(renderer, n);                               // draws the curve
-SDL_RenderPresent(renderer);                         // show it
+assert((selection == 1) || (selection == 2) || (selection == 3) || (selection == 4) && "Wrong input! Please pick a real integer(1-4)");
+if (selection == 1){
+    SDL_SetRenderDrawColor(renderer, 20, 20, 30, 255); 
+    SDL_RenderClear(renderer);
+    graphLinear(renderer, n,p);                           
+    SDL_RenderPresent(renderer);}
 
+if (selection == 2){
+   SDL_SetRenderDrawColor(renderer, 20, 20, 30, 255);   // background
+    SDL_RenderClear(renderer);
+    graphLog(renderer, n);                               // draws the curve
+    SDL_RenderPresent(renderer);                         // show it
+}
 
+if (selection == 3){
+    SDL_SetRenderDrawColor(renderer, 20, 20, 30, 255);   // background
+    SDL_RenderClear(renderer);
+    graphQuadratic(renderer, n,a,b,c);                               // draws the curve
+    SDL_RenderPresent(renderer);                         // show it
+}
 
+if (selection == 4){
+    SDL_SetRenderDrawColor(renderer, 20, 20, 30, 255);   // background
+    SDL_RenderClear(renderer);
+    graphExponential(renderer, n);                               // draws the curve
+    SDL_RenderPresent(renderer);                         // show it
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+if (selection == 5){
+   SDL_SetRenderDrawColor(renderer, 20, 20, 30, 255);   // background
+    SDL_RenderClear(renderer);
+    graphSqrt(renderer, n);                               // draws the curve
+    SDL_RenderPresent(renderer);                         // show it
+}
 
 
     }
