@@ -15,8 +15,11 @@ jobs:
         include:
           - os: ubuntu-24.04
             cxx: g++
+            install: sudo apt-get update && sudo apt-get install -y libsdl3-dev
           - os: macos-latest
             cxx: clang++
+            install: brew install sdl3 pkgconf
     steps:
       - uses: actions/checkout@v7
-      - run: ${{ matrix.cxx }} -std=c++17 -Wall -Wextra -Werror main.cpp -o splexit
+      - run: ${{ matrix.install }}
+      - run: ${{ matrix.cxx }} -std=c++17 -Wall -Wextra -Werror main.cpp -o splexit $(pkg-config --cflags --libs sdl3)
