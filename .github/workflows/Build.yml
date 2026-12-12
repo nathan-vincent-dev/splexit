@@ -1,4 +1,4 @@
-# Set up CI
+# Fully tests the code every pull request
 
 on:
   push:
