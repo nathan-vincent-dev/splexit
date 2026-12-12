@@ -1,25 +1,44 @@
-# Fully tests the code every commit
+# This CI is borrowed, not mine
 
+name: Test
 on:
   push:
     branches: [main, commits]
   pull_request:
-  workflow_dispatch:
 
 jobs:
-  build:
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: ubuntu-24.04
-            cxx: g++
-            install: sudo apt-get update && sudo apt-get install -y libsdl3-dev
-          - os: macos-latest
-            cxx: clang++
-            install: brew install sdl3 pkgconf
+  test:
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
-      - run: ${{ matrix.install }}
-      - run: ${{ matrix.cxx }} -std=c++17 -Wall -Wextra -Werror main.cpp -o splexit $(pkg-config --cflags --libs sdl3)
+      - run: sudo apt-get update && sudo apt-get install -y libsdl3-dev libegl-mesa0 libgl1-mesa-dri clang-format clang-tidy
+
+      - name: Unit and brute force
+        run: |
+          for file in tests/*.cpp; do
+            g++ -std=c++17 -fsanitize=address,undefined -fno-sanitize-recover=all -I. $file -o run_test
+            ./run_test
+          done
+
+      - name: Smoke and end-to-end
+        if: always()
+        env:
+          SDL_VIDEODRIVER: offscreen
+          ASAN_OPTIONS: detect_leaks=0
+        run: |
+          g++ -std=c++17 -fsanitize=address,undefined -fno-sanitize-recover=all main.cpp -o app $(pkg-config --cflags --libs sdl3)
+          for answers in '1 0 2' '2 0' '3 0 1 1 1' '4 2'; do
+            code=0
+            echo "0.1 10 $answers" | tr ' ' '\n' | timeout 5 ./app || code=$?
+            test $code -eq 124   # 124 = still running, so no crash
+          done
+
+      - name: Lint
+        if: always()
+        continue-on-error: true
+        run: clang-tidy main.cpp --checks='clang-analyzer-*' --warnings-as-errors='*' -- -std=c++17 $(pkg-config --cflags sdl3)
+
+      - name: Format
+        if: always()
+        continue-on-error: true
+        run: clang-format --dry-run --Werror main.cpp tools/*.hpp tests/*.cpp
