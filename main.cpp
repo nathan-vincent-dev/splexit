@@ -1,5 +1,3 @@
-// Goal: Plot log(x)
-
 #include <SDL3/SDL_main.h>
 #include <type_traits>
 #include <functional>
@@ -30,14 +28,14 @@ using ll = long long;
 #endif
 
 
-// INITALIZATION:
-
+//TODO add log log unit scaling
+//TODO add better window adjustment
+//TODO add more functions
+//TODO improve graphics
 
 int WIDTH = 600, HEIGHT = 400;
-
-double xMin = 0.1, xMax = 10;
-double yMin = log(xMin), yMax = log(xMax);
-
+double xMin, xMax, yMin, yMax;
+int selection = 0;
 
 
 void graphLog(SDL_Renderer* renderer, int n){
@@ -45,6 +43,9 @@ void graphLog(SDL_Renderer* renderer, int n){
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
     double prevX = 0, prevY = 0;
 
+// 1 = linear 2 = log 3 = quadratic 4 = exponential 0 = not selected
+
+    assert(selection == 0 && "Wrong input!");
     for (double i = xMin; i <= xMax; i+=0.1){
     
 
@@ -83,6 +84,19 @@ int main(int argc, char* argv[]){
     // I just used the SDL example code from documentation for this:
     // First time ever for me using SDL So heavy comments will remain
 
+    cout << "Please input the min X value: ";
+    cin >> xMin;
+
+    cout << "\n\nPlease input the max X value: "; 
+    cin>> xMax;
+    cout << '\n';
+    yMin = log(xMin), yMax = log(xMax);
+
+vector<string> function = {"linear","log","logbase","quadratic","exponential"};
+    cout << "Please select one of the following functions: \n\n1.) linear\n2.) log_10(n)\n3.) quadratic\n4.) exponential\n\n";
+    cin >> selection;
+
+
 
     SDL_Window *window;                    // Declare a pointer
     bool done = false;
@@ -106,15 +120,6 @@ int main(int argc, char* argv[]){
     SDL_Renderer* renderer = SDL_CreateRenderer(window, nullptr); 
 
 
-
-
-
-
-
-
-
-
-
     // Check that the window was successfully created
     if (window == NULL) {
         // In the case that the window could not be made...
@@ -125,20 +130,7 @@ int main(int argc, char* argv[]){
 
 
 
-
-
-
-
-
-
     int n = 100;
-
-
-
-
-
-
-
 
     while (!done) {
         SDL_Event event;
