@@ -1,4 +1,3 @@
-
 /*
 
     Is Prime
