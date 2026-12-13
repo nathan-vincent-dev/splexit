@@ -33,6 +33,7 @@ using ll = long long;
 //TODO add more functions
 //TODO improve graphics
 //TODO move each function to diff file
+//TODO remove CLI and transition to GUI~
 
 double WIDTH = 600, HEIGHT = 400;
 double xMin, xMax, yMin, yMax;
@@ -321,3 +322,4 @@ if (selection == 5){
 
     return 0;
 }
+
