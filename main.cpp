@@ -27,7 +27,6 @@ using ll = long long;
 #define dbg(x)
 #endif
 
-
 //TODO add log log unit scaling
 //TODO add better window adjustment
 //TODO add more functions
@@ -39,13 +38,10 @@ double WIDTH = 600, HEIGHT = 400;
 double xMin, xMax, yMin, yMax;
 int selection = 0;
 
-
-
 void graphLinear(SDL_Renderer* renderer, double n, double p){
     yMin = xMin, yMax = xMax;
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
     double prevX = 0, prevY = 0;
-
 
     for (double i = xMin; i <= xMax; i+=0.1){
     
@@ -88,6 +84,7 @@ prevY = y;
 
     }
 }
+
 void graphQuadratic(SDL_Renderer* renderer, double n, double a, double b, double c){
 
     yMin = (xMin) * (a) * (a) + (xMin) * (b) + (c), yMax = (xMax) * (a) * (a) + (xMax) * (b) + (c);
@@ -111,6 +108,7 @@ void graphQuadratic(SDL_Renderer* renderer, double n, double a, double b, double
 
     }
 }
+
 void graphExponential(SDL_Renderer* renderer, double n){
     yMin = pow(xMin,n), yMax = pow(xMax,n);
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
@@ -140,15 +138,9 @@ void graphSqrt(SDL_Renderer* renderer, double n){
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
     double prevX = 0, prevY = 0;
 
-// 1 = linear 2 = log 3 = quadratic 4 = exponential 0 = not selected
-
     assert(selection == 0 && "Wrong input!");
     for (double i = xMin; i <= xMax; i+=0.1){
-    
 
-// (x - xMin) / (xMax - xMin)
-
-    // ts is so messy :sob:
     double j = i;
     double tY = sqrt(j);
     double pX = (j - xMin) / (xMax - xMin);
@@ -170,8 +162,6 @@ prevY = y;
 
 int main(int argc, char* argv[]){
 
-    // I just used the SDL example code from documentation for this:
-    // First time ever for me using SDL So heavy comments will remain
 
     cout << "Please input the min X value: ";
     cin >> xMin;
@@ -224,7 +214,7 @@ vector<string> function = {"linear","log","logbase","quadratic","exponential"};
         cout << '\n';
     }
 
-    //Sqrt
+    // Sqrt
     if (selection == 5){
         cout << "Please select the starting value: ";
         cin >> n;
@@ -284,31 +274,31 @@ if (selection == 1){
     SDL_RenderPresent(renderer);}
 
 if (selection == 2){
-   SDL_SetRenderDrawColor(renderer, 20, 20, 30, 255);   // background
+   SDL_SetRenderDrawColor(renderer, 20, 20, 30, 255);  
     SDL_RenderClear(renderer);
-    graphLog(renderer, n);                               // draws the curve
-    SDL_RenderPresent(renderer);                         // show it
+    graphLog(renderer, n);                               
+    SDL_RenderPresent(renderer);   
 }
 
 if (selection == 3){
-    SDL_SetRenderDrawColor(renderer, 20, 20, 30, 255);   // background
+    SDL_SetRenderDrawColor(renderer, 20, 20, 30, 255); 
     SDL_RenderClear(renderer);
-    graphQuadratic(renderer, n,a,b,c);                               // draws the curve
-    SDL_RenderPresent(renderer);                         // show it
+    graphQuadratic(renderer, n,a,b,c);                            
+    SDL_RenderPresent(renderer);   
 }
 
 if (selection == 4){
-    SDL_SetRenderDrawColor(renderer, 20, 20, 30, 255);   // background
+    SDL_SetRenderDrawColor(renderer, 20, 20, 30, 255); 
     SDL_RenderClear(renderer);
-    graphExponential(renderer, n);                               // draws the curve
-    SDL_RenderPresent(renderer);                         // show it
+    graphExponential(renderer, n);    
+    SDL_RenderPresent(renderer);        
 }
 
 if (selection == 5){
-   SDL_SetRenderDrawColor(renderer, 20, 20, 30, 255);   // background
+   SDL_SetRenderDrawColor(renderer, 20, 20, 30, 255); 
     SDL_RenderClear(renderer);
-    graphSqrt(renderer, n);                               // draws the curve
-    SDL_RenderPresent(renderer);                         // show it
+    graphSqrt(renderer, n);  
+    SDL_RenderPresent(renderer);             
 }
 
 
