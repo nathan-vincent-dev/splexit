@@ -32,14 +32,15 @@ using ll = long long;
 #endif
 
 vector<int> sieve(int num) {
-    vector<int> sieve;
+    vector<int> primesList;
     vector<bool> primes(num + 1, 0);
 
     for (int j = 2; j * j <= num; j++)
-        if (primes[j] == true)
-            for (int i = j * j; i <= j; i += j);
-   
+        if (!primes[j])
+            for (int i = j * j; i <= num; i += j)
+                primes[i] = true;
+
     for (int i = 2; i <= num; i++)
-        if (primes[i]) sieve.push_back(i);
-    return sieve;
+        if (!primes[i]) primesList.push_back(i);
+    return primesList;
 }
