@@ -253,7 +253,9 @@ vector<string> function = {"linear","log","logbase","quadratic","exponential"};
         return 1;
     }
 
-
+if (!SDL_SetWindowTitle(window, "Splexit")) {
+    SDL_Log("Failed to set window title: %s", SDL_GetError());
+}
 
 
     while (!done) {
