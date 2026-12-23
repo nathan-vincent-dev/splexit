@@ -34,7 +34,7 @@ using ll = long long;
 //TODO move each function to diff file
 //TODO remove CLI and transition to GUI~
 
-double WIDTH = 600, HEIGHT = 400;
+int WIDTH = 600, HEIGHT = 400;
 double xMin, xMax, yMin, yMax;
 int selection = 0;
 
@@ -232,17 +232,17 @@ vector<string> function = {"linear","log","logbase","quadratic","exponential"};
     // Create an application window with the following settings:
     window = SDL_CreateWindow(
         "An SDL3 window",                  // window title
-        640,                               // width, in pixels
-        480,                               // height, in pixels
-        SDL_WINDOW_OPENGL                  // flags - see below
+        WIDTH,                               // width, in pixels
+        HEIGHT,                               // height, in pixels
+        SDL_WINDOW_RESIZABLE               // flags - see below
     );
-
 
     /*
      This creates the renderer.
      This allows the window to draw stuff.
      */
     
+    bool SDL_GetRenderOutputSize(SDL_Renderer *renderer, int *w, int *h);
     SDL_Renderer* renderer = SDL_CreateRenderer(window, nullptr); 
 
 
@@ -259,6 +259,8 @@ if (!SDL_SetWindowTitle(window, "Splexit")) {
 
 
     while (!done) {
+
+        SDL_GetRenderOutputSize(renderer,&WIDTH, &HEIGHT);
         SDL_Event event;
 
         while (SDL_PollEvent(&event)) {
@@ -269,6 +271,7 @@ if (!SDL_SetWindowTitle(window, "Splexit")) {
 
 
 assert((selection == 1) || (selection == 2) || (selection == 3) || (selection == 4) && "Wrong input! Please pick a real integer(1-4)");
+
 if (selection == 1){
     SDL_SetRenderDrawColor(renderer, 20, 20, 30, 255); 
     SDL_RenderClear(renderer);
