@@ -33,6 +33,7 @@ using ll = long long;
 //TODO improve graphics
 //TODO move each function to diff file
 //TODO remove CLI and transition to GUI~
+//TODO finish writing evaluator
 
 int WIDTH = 600, HEIGHT = 400;
 double xMin, xMax, yMin, yMax;
