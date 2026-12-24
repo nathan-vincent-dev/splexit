@@ -107,12 +107,16 @@ int main(){
         
         if (letters.find(phrase[i])) {totalLetters++; word += phrase[i];} 
         else {
-            
-            // Interpreter found letters! Must be a variable.
-            word = "";
+            while(sz(word) > 0){ 
+                // interpreter found letters! must be a variable.
 
+                char currentvar = word[0];
+                
+
+                word = "";
+
+            }
         }
-
         if (functions.count(word) > 0) totalFunctions++;
         if (operations.find(phrase[i]) > 0) totalOperations++;
 
