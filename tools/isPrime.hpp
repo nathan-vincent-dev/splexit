@@ -4,7 +4,7 @@
     
     Finds if the input is prime
 
-    Complexity: O(1)
+    Complexity: O(sqrt(n))
 
 */
 
@@ -27,11 +27,10 @@ using ll = long long;
 
 
 constexpr bool isPrime(int num) {
-    if (num == 0) return false;
-    if (num == 1) return false;
+    if (num < 2) return false;
     if (num == 2) return true;
     if (num % 2 == 0) return false;
-    else if (num % 2 == 1) return true;
-    else static_assert("Could not determine 'isPrime', did you input something wrong?"); 
-    return 0;
+    for (int d = 3; d <= num / d; d += 2)
+        if (num % d == 0) return false;
+    return true;
 }
